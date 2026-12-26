@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Campus CyberGuard</title>
+
+    <!-- Connect CSS file -->
+    <link rel="stylesheet" href="/14_style.css">
+</head>
+
+<body>
+
+    <!-- Application header -->
+    <header>
+        <h1>Campus CyberGuard</h1>
+        <p>AI-Powered Campus Notice Analysis</p>
+    </header>
+
+    <main>
+
+        <!-- Notice input section -->
+        <section class="card">
+
+            <h2>Analyze Campus Notice</h2>
+
+            <textarea
+                id="message"
+                maxlength="5000"
+                placeholder="Enter a campus notice here..."
+            ></textarea>
+
+            <button id="analyzeButton" onclick="analyzeNotice()">
+                Analyze Notice
+            </button>
+
+            <p id="status" role="status"></p>
+
+        </section>
+
+        <!-- Machine learning result -->
+        <section class="card" id="result" hidden>
+
+            <h2>Analysis Result</h2>
+
+            <div id="prediction" class="badge"></div>
+
+            <div class="metrics">
+
+                <div class="metric routine">
+                    <p>Routine Probability</p>
+                    <h2 id="routineProbability">--</h2>
+                </div>
+
+                <div class="metric review">
+                    <p>Review Probability</p>
+                    <h2 id="reviewProbability">--</h2>
+                </div>
+
+            </div>
+
+            <div class="explanation">
+                <h3>AI Explanation</h3>
+                <p id="explanation"></p>
+            </div>
+
+            <p id="savedStatus"></p>
+
+        </section>
+
+        <!-- Database history section -->
+        <section class="card">
+
+            <h2>Notice Analysis History</h2>
+
+            <button onclick="loadNotices()">
+                Refresh History
+            </button>
+
+            <p id="historyStatus" role="status"></p>
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Notice ID</th>
+                            <th>Message</th>
+                            <th>Prediction</th>
+                            <th>Review Probability</th>
+                            <th>Review Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="noticeTable"></tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        Campus CyberGuard | Internship Project
+    </footer>
+
+    <!-- Connect JavaScript file -->
+    <script src="/15_script.js"></script>
+
+</body>
+
+</html>
